@@ -1,7 +1,10 @@
 package barbershop;
+
 import java.util.Scanner;
+
 public class barbershop28 {
 
+    // Pertemuan 2: Tipe data dan variabel
     static Scanner input = new Scanner(System.in);
 
     static int jumlahPelanggan = 0;
@@ -9,14 +12,17 @@ public class barbershop28 {
 
     static final int TOTAL_KURSI = 4;
 
-    // Jumlah kursi yang masih kosong
     static int kursiKosong = TOTAL_KURSI;
-
-    // Jumlah pelanggan yang sedang dilayani
     static int pelangganDilayani = 0;
+
+    // Pertemuan 7: Memory Management
+    // Array bertipe superclass untuk mendukung polymorphism
+    static Pelanggan[] daftarPelanggan =
+        new Pelanggan[TOTAL_KURSI];
 
     public static void main(String[] args) {
 
+        // Pertemuan 3: Control Statement
         int pilihan;
 
         do {
@@ -28,7 +34,6 @@ public class barbershop28 {
             switch (pilihan) {
 
                 case 1:
-                    // Cek apakah masih ada kursi kosong
                     if (kursiKosong == 0) {
                         System.out.println(
                             "Maaf, semua kursi sedang terisi!"
@@ -67,14 +72,15 @@ public class barbershop28 {
         input.close();
     }
 
+    // Pertemuan 4: Function dan Parameter
     public static void tampilkanMenu() {
 
         System.out.println("\n================================");
         System.out.println("       SISTEM BARBERSHOP");
         System.out.println("================================");
 
-        System.out.println("Total kursi    : " + TOTAL_KURSI);
-        System.out.println("Kursi kosong   : " + kursiKosong);
+        System.out.println("Total kursi     : " + TOTAL_KURSI);
+        System.out.println("Kursi kosong    : " + kursiKosong);
         System.out.println("Sedang dilayani : " + pelangganDilayani);
 
         System.out.println("--------------------------------");
@@ -86,6 +92,7 @@ public class barbershop28 {
         System.out.println("================================");
     }
 
+    // Pertemuan 4: Method dengan parameter
     public static void tampilkanLayanan(String nama) {
 
         System.out.println("\n===== PILIH LAYANAN =====");
@@ -134,18 +141,35 @@ public class barbershop28 {
                 return;
         }
 
+        // Pertemuan 2: Ekspresi dan perhitungan
         double total = hitungPembayaran(harga);
 
-        // Kursi terisi setelah transaksi berhasil
+        // Pertemuan 1, 8-9: Membuat objek subclass
+        PelangganBarbershop pelanggan =
+            new PelangganBarbershop(
+                nama, layanan, harga, total
+            );
+
+        // Pertemuan 7: Menyimpan referensi objek
+        for (int i = 0; i < daftarPelanggan.length; i++) {
+
+            if (daftarPelanggan[i] == null) {
+                daftarPelanggan[i] = pelanggan;
+                break;
+            }
+        }
+
         kursiKosong--;
         pelangganDilayani++;
 
         jumlahPelanggan++;
         totalPendapatan += (int) total;
 
-        cetakStruk(nama, layanan, harga, total);
+        cetakStruk(pelanggan);
 
-        System.out.println("\nKursi kosong sekarang: " + kursiKosong);
+        System.out.println(
+            "\nKursi kosong sekarang: " + kursiKosong
+        );
     }
 
     public static String pilihKategoriPotongRambut() {
@@ -213,13 +237,17 @@ public class barbershop28 {
                 break;
 
             default:
-                System.out.println("Model potong rambut tidak tersedia.");
+                System.out.println(
+                    "Model potong rambut tidak tersedia."
+                );
                 return null;
         }
 
         return jenisPelanggan + " - " + jenisPotongan;
     }
 
+    // Pertemuan 2: Operasi matematika
+    // Pertemuan 4: Parameter dan return value
     public static double hitungPembayaran(int harga) {
 
         double diskon;
@@ -237,19 +265,12 @@ public class barbershop28 {
         return harga - diskon;
     }
 
-    public static void cetakStruk(
-        String nama,
-        String layanan,
-        int harga,
-        double total
-    ) {
+    // Pertemuan 10: Polymorphism
+    public static void cetakStruk(Pelanggan pelanggan) {
 
         System.out.println("\n===== STRUK PEMBAYARAN =====");
 
-        System.out.println("Nama        : " + nama);
-        System.out.println("Layanan     : " + layanan);
-        System.out.println("Harga       : Rp" + harga);
-        System.out.println("Total Bayar  : Rp" + (int) total);
+        pelanggan.tampilkanInfo();
 
         System.out.println("============================");
     }
@@ -263,11 +284,32 @@ public class barbershop28 {
             return;
         }
 
+        // Pertemuan 7: Melepaskan referensi objek
+        for (int i = 0; i < daftarPelanggan.length; i++) {
+
+            if (daftarPelanggan[i] != null) {
+
+                System.out.println(
+                    "Pelanggan selesai: "
+                    + daftarPelanggan[i].getNama()
+                );
+
+                daftarPelanggan[i] = null;
+
+                // Meminta JVM menjalankan Garbage Collector
+                System.gc();
+
+                break;
+            }
+        }
+
         pelangganDilayani--;
         kursiKosong++;
 
         System.out.println("\nPelayanan pelanggan selesai.");
-        System.out.println("Kursi kosong sekarang: " + kursiKosong);
+        System.out.println(
+            "Kursi kosong sekarang: " + kursiKosong
+        );
     }
 
     public static void tampilkanLaporan() {
@@ -276,9 +318,22 @@ public class barbershop28 {
 
         System.out.println("Jumlah pelanggan : " + jumlahPelanggan);
         System.out.println("Total pendapatan : Rp" + totalPendapatan);
-        System.out.println("Kursi kosong    : " + kursiKosong);
+        System.out.println("Kursi kosong     : " + kursiKosong);
         System.out.println("Sedang dilayani  : " + pelangganDilayani);
 
         System.out.println("==============================");
+
+        // Pertemuan 10: Polymorphism
+        System.out.println("\n===== DAFTAR PELANGGAN AKTIF =====");
+
+        for (int i = 0; i < daftarPelanggan.length; i++) {
+
+            if (daftarPelanggan[i] != null) {
+
+                System.out.println("\nPelanggan ke-" + (i + 1));
+
+                daftarPelanggan[i].tampilkanInfo();
+            }
+        }
     }
 }

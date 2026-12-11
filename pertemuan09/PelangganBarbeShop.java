@@ -1,4 +1,4 @@
-package pertemuan9;
+package pertemuan09;
 
 public class PelangganBarbeShop extends pelanggan {
 

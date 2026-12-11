@@ -1,4 +1,4 @@
-package pertemuan6;
+package pertemuan05;
 
 public class TransaksiBarbershop {
 

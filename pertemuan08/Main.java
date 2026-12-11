@@ -1,4 +1,4 @@
-package pertemuan8;
+package pertemuan08;
 
 public class Main {
     

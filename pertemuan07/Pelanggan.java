@@ -1,4 +1,4 @@
-package pertemuan7;
+package pertemuan07;
 
 public class Pelanggan {
 
